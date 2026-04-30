@@ -1,0 +1,80 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-container">
+    
+    <!-- Header Section -->
+    <div class="header-section">
+      <h1 class="welcome-title">Welcome Back</h1>
+      <p class="subtitle">Login to manage your budget</p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form-section">
+      
+      <!-- Email Field -->
+      <div class="input-wrapper">
+        <ion-item lines="none" class="custom-input">
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input 
+            type="email" 
+            required 
+            placeholder="your@email.com" 
+            name="email"
+            [(ngModel)]="email"
+            #emailInput="ngModel">
+          </ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="emailInput.invalid && emailInput.touched">
+          <small *ngIf="emailInput.errors?.['required']">Email is required</small>
+          <small *ngIf="emailInput.errors?.['email']">Please enter a valid email</small>
+        </ion-text>
+      </div>
+
+      <!-- Password Field -->
+      <div class="input-wrapper">
+        <ion-item lines="none" class="custom-input">
+          <ion-label position="stacked">Password</ion-label>
+          <ion-input 
+            type="password" 
+            required 
+            placeholder="Enter your password" 
+            name="password"
+            [(ngModel)]="password"
+            #passwordInput="ngModel">
+          </ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="passwordInput.invalid && passwordInput.touched">
+          <small *ngIf="passwordInput.errors?.['required']">Password is required</small>
+        </ion-text>
+      </div>
+
+      <div class="forgot-password">
+        <span (click)="ForgotPassword()">Forgot Password?</span>
+      </div>
+
+      <!-- Login Button -->
+      <div class="button-wrapper">
+        <ion-button 
+          expand="block" 
+          class="login-button" 
+          (click)="Login()"
+          [disabled]="!email || !password">
+          Login
+        </ion-button>
+      </div>
+
+      <!-- Error Message for Empty Fields -->
+      <ion-text color="danger" *ngIf="showEmptyError" class="error-message">
+        <p>Please fill in all required fields</p>
+      </ion-text>
+
+      <!-- Sign Up Link -->
+      <div class="signup-section">
+        <ion-text class="signup-text">
+          Don't have an account? 
+          <span class="signup-link" (click)="goToSignup()">Sign Up</span>
+        </ion-text>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

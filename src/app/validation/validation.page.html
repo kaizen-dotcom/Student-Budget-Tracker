@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true" class="verification-content">
+  <div class="top-bar">
+    <ion-icon name="chevron-back-outline" class="back-icon"></ion-icon>
+    <h2>Verification</h2>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <p class="label">Enter Verification Code</p>
+
+    <!-- OTP Input Container -->
+    <div class="otp-container">
+      <ion-item lines="none" class="input-box">
+        <ion-input 
+          type="number" 
+          placeholder="- - - - - -"
+          maxlength="6"
+          class="otp-input"
+        ></ion-input>
+      </ion-item>
+    </div>
+
+   
+    <p class="resend-text">
+      If you didn't receive a code, 
+      <span class="resend-link">Resend</span>
+    </p>
+
+    
+    <ion-button expand="block" class="send-btn" (click)="Newpassword()">
+      Send
+    </ion-button>
+
+  
+    <p class="footer-text">
+      Do you have an account?
+    </p>
+
+  </div>
+
+</ion-content>

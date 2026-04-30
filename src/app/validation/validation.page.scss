@@ -1,0 +1,151 @@
+.verification-content {
+  --background: #f5f5f5;
+}
+
+// Top Bar Styles
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 20px 16px;
+  
+  .back-icon {
+    position: absolute;
+    left: 20px;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+  }
+  
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+// Container
+.container {
+  padding: 20px 24px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+// Label
+.label {
+  font-size: 20px;
+  margin-bottom: 24px;
+  color: black;
+  font-weight: 500;
+}
+
+// OTP Container
+.otp-container {
+  margin-bottom: 24px;
+}
+
+// Input Box
+.input-box {
+  --background: #ffffff;
+  background: #ffffff;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 14px;
+  --inner-border-width: 0;
+  --border-width: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  --min-height: 56px;
+  transition: all 0.3s ease;
+  
+  // Focus state
+  &.item-has-focus {
+    border-color: #4b3cff;
+    box-shadow: 0 0 0 2px rgba(75, 60, 255, 0.1);
+  }
+}
+
+// OTP Input
+.otp-input {
+  --padding-start: 20px;
+  --padding-end: 20px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  --background: #ffffff;
+  --color: #333;
+  --placeholder-color: #bbb;
+  --placeholder-opacity: 1;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 4px;
+  
+  // Remove number input spinners
+  input[type="number"] {
+    -moz-appearance: textfield;
+    
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+}
+
+// Resend Text
+.resend-text {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 32px;
+  
+  .resend-link {
+    color: #ff4d4f;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    
+    &:active {
+      opacity: 0.7;
+    }
+  }
+}
+
+// Send Button
+.send-btn {
+  --border-radius: 30px;
+  --background: linear-gradient(135deg, #4b3cff, #a64bf4);
+  --background-activated: linear-gradient(135deg, #3a2ecc, #8a3ad4);
+  height: 52px;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  text-transform: none;
+  --box-shadow: 0 4px 12px rgba(75, 60, 255, 0.3);
+}
+
+// Footer Text
+.footer-text {
+  margin-top: 48px;
+  font-size: 14px;
+  color: #888;
+  font-weight: 500;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .container {
+    padding: 16px 20px;
+  }
+  
+  .otp-input {
+    font-size: 16px;
+    letter-spacing: 3px;
+  }
+  
+  .send-btn {
+    height: 48px;
+    font-size: 15px;
+  }
+}

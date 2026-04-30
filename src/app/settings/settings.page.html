@@ -1,0 +1,85 @@
+<ion-content>
+
+  <!-- Header -->
+  <div class="header">
+    <span>Settings</span>
+  </div>
+
+  <!-- Card List -->
+  <div class="card">
+
+    <div class="item" (click)="goToProfile()">
+      <div class="left">
+        <div class="icon purple">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <span>Profile</span>
+      </div>
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="item" (click)="goToNotifications()">
+      <div class="left">
+        <div class="icon blue">
+          <ion-icon name="notifications-outline"></ion-icon>
+        </div>
+        <span>Notifications</span>
+      </div>
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </div>
+
+    <div class="item" (click)="goToAbout()">
+      <div class="left">
+        <div class="icon violet">
+          <ion-icon name="information-circle-outline"></ion-icon>
+        </div>
+        <span>About Us</span>
+      </div>
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </div>
+
+  </div>
+
+  <!-- Logout -->
+  <div class="logout" (click)="logout()">
+    <div class="icon red">
+      <ion-icon name="log-out-outline"></ion-icon>
+    </div>
+    <span>Log Out</span>
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-tab-bar>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'home'"
+      (click)="select('home')">
+      <ion-icon name="home-outline"></ion-icon>
+      <p>Home</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'addexpense'"
+      (click)="select('addexpense')">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <p>Add Expense</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'add-budget'"
+      (click)="select('add-budget')">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <p>Add Budget</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'settings'"
+      (click)="select('settings')">
+      <ion-icon name="settings-outline"></ion-icon>
+      <p>Settings</p>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-footer>

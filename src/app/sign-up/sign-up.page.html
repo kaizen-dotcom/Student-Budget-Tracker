@@ -1,0 +1,104 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="signup-container">
+    <!-- Header -->
+    <div class="header-section">
+      <h1 class="title">Create Account</h1>
+      <p class="subtitle">Start tracking your budget today</p>
+    </div>
+
+    <!-- FORM -->
+    <form #form="ngForm" class="form-section">
+
+      <!-- Full Name -->
+      <div class="input-wrapper">
+        <ion-item lines="none" class="custom-input">
+          <ion-label position="stacked">Full Name</ion-label>
+          <ion-input 
+            type="text"
+            placeholder="John Doe"
+            required
+            [(ngModel)]="loginData.name"
+            name="name"
+            #nameInput="ngModel">
+          </ion-input>
+        </ion-item>
+
+        <ion-text color="danger" *ngIf="nameInput.invalid && nameInput.touched">
+          Required ang Full Name
+        </ion-text>
+      </div>
+
+      <!-- Email -->
+      <div class="input-wrapper">
+        <ion-item lines="none" class="custom-input">
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input 
+            type="text"
+            placeholder="your@email.com"
+            required
+            email
+            [(ngModel)]="loginData.email"
+            name="email"
+            #emailInput="ngModel">
+          </ion-input>
+        </ion-item>
+
+        <ion-text color="danger" *ngIf="emailInput.invalid && emailInput.touched">
+          Valid email is required
+        </ion-text>
+      </div>
+
+      <!-- Password -->
+      <div class="input-wrapper">
+        <ion-item lines="none" class="custom-input">
+          <ion-label position="stacked">Password</ion-label>
+          <ion-input 
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Create a password"
+            required
+            minlength="6"
+            [(ngModel)]="loginData.password"
+            name="password"
+            #passwordInput="ngModel">
+          </ion-input>
+
+          <!-- Show/Hide -->
+          <ion-icon 
+            slot="end"
+            [name]="showPassword ? 'eye-off' : 'eye'"
+            (click)="showPassword = !showPassword">
+          </ion-icon>
+
+        </ion-item>
+
+        <ion-text color="danger" *ngIf="passwordInput.errors?.['required'] && passwordInput.touched">
+          Required ang Password
+        </ion-text>
+
+        <ion-text color="danger" *ngIf="passwordInput.errors?.['minlength'] && passwordInput.touched">
+          Minimum 6 characters
+        </ion-text>
+      </div>
+
+      <!-- Button -->
+      <div class="button-wrapper">
+        <ion-button 
+          expand="block"
+          class="signup-button"
+          (click)="signIn()"
+          [disabled]="form.invalid">
+          Sign In
+        </ion-button>
+      </div>
+
+      <!-- Login -->
+      <div class="login-section">
+        <ion-text class="login-text">
+          Already have an account?
+          <span class="login-link" (click)="login()">Login</span>
+        </ion-text>
+      </div>
+
+    </form>
+  </div>
+</ion-content>

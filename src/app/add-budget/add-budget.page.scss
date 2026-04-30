@@ -1,0 +1,152 @@
+ion-content {
+  --background: #f5f6f8;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #16a34a, #059669);
+  color: white;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+/* BUDGET DISPLAY */
+.budget-display {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.label {
+  color: #080909;
+  font-size: 14px;
+}
+
+.amount {
+  font-size: 36px;
+  font-weight: bold;
+  color: black;
+  margin-top: 5px;
+}
+
+/* INPUT GROUP */
+.input-group {
+  margin-bottom: 20px;
+}
+
+/* LABEL */
+.input-group label {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ION ITEM (container ng input) */
+.input-item {
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  --background: #ffffff;
+  color: #080909;
+}
+
+/* ACTUAL INPUT FIELD */
+ion-input::part(native) {
+  background: #ffffff;
+  color: #000000;
+  padding: 10px;
+}
+.custom-input {
+  background: #ffffff;
+  color: #000000;
+  padding: 10px;
+  border-radius: 12px;
+}
+/* BUTTON */
+.save-btn {
+  --background: #16a34a;
+  --border-radius: 12px;
+  font-weight: 600;
+}
+
+/* Mga TIPS */
+.tips {
+  margin: 20px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.tips h3 {
+  color: #1d4ed8;
+  margin-bottom: 10px;
+}
+
+.tips ul {
+  padding-left: 16px;
+}
+
+.tips li {
+  font-size: 14px;
+  color: #1e40af;
+  margin-bottom: 6px;
+}
+
+ion-footer {
+  --background: transparent;
+  box-shadow: none;
+}
+
+ion-tab-bar {
+  --background:#4f46e5;
+  padding: 10px;
+  height: 50px;
+  border-top: none;
+}
+
+/* TAB BUTTON */
+ion-tab-button {
+  --color: #c7c9ff; /* default text/icon */
+  --color-selected:white; /* highlight */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 11px;
+}
+
+/* ICON */
+ion-tab-button ion-icon {
+  font-size: 22px;
+}
+
+/* LABEL TEXT */
+ion-tab-button p {
+  margin: 0;
+  font-size: 11px;
+}
+
+/* ACTIVE STATE */
+ion-tab-button.tab-selected {
+  --color: #ffd54a;
+}
+
+/* Optional: smooth highlight effect */
+ion-tab-button {
+  transition: 0.2s ease;
+}

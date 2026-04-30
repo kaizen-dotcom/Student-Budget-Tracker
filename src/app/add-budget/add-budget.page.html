@@ -1,0 +1,82 @@
+<ion-content>
+
+  <!-- HEADER -->
+  <div class="header">
+    <ion-icon name="cash-outline"></ion-icon>
+    <span>Set Your Budget</span>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+    <div class="budget-display">
+      <p class="label">Current Budget</p>
+      <h1 class="amount">₱0.00</h1>
+    </div>
+
+   <div class="input-group">
+  <label>New Budget Amount ($)</label>
+
+  <ion-item lines="none" class="input-item">
+    <ion-input
+      type="number"
+      placeholder="Enter budget amount" class="custom-input"
+      [(ngModel)]="budgetAmount"
+      name="budgetAmount">
+    </ion-input>
+  </ion-item>
+
+</div>
+
+    <ion-button expand="block" class="save-btn">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Save Budget
+    </ion-button>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips">
+    <h3>Budget Tips</h3>
+    <ul>
+      <li>Set a realistic monthly budget based on your income</li>
+      <li>Track your expenses regularly to stay on track</li>
+      <li>Aim to keep expenses below 80% of your budget</li>
+      <li>Review and adjust your budget monthly</li>
+    </ul>
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-tab-bar>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'home'"
+      (click)="select('home')">
+      <ion-icon name="home-outline"></ion-icon>
+      <p>Home</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'addexpense'"
+      (click)="select('addexpense')">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <p>Add Expense</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'add-budget'"
+      (click)="select('add-budget')">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <p>Add Budget</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'settings'"
+      (click)="select('settings')">
+      <ion-icon name="settings-outline"></ion-icon>
+      <p>Settings</p>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-footer>
+  

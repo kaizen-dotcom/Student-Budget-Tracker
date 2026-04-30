@@ -1,0 +1,89 @@
+ion-content {
+  --background: #f2f2f2;
+}
+
+.header {
+  background: linear-gradient(180deg, #5f3dc4, #3b2cb8);
+  padding: 40px;  //sa sulod or for content
+  padding-top: 40px;// sa top na part
+  padding-bottom: 50px;// sa bottom na part
+  color: white;
+ 
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 10px;
+
+  ion-icon {
+    margin-right: 5px;
+    font-size: 18px;
+  }
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* FILTER BUTTONS */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+
+  button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-weight: 500;
+  }
+
+  .active {
+    background: white;
+    color: #3b2cb8;
+  }
+}
+
+/* EMPTY STATE */
+.empty-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70%;
+  padding: 10px;
+  padding-top: 10px;
+}
+
+.card {
+  width: 100%;
+  max-width: 350px;
+  background: #eaeaea;
+  border-radius: 15px;
+  text-align: center;
+  padding: 30px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+
+  ion-icon {
+    font-size: 50px;
+    color: #b0b0b0;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    margin: 10px 0 5px;
+    color: #666;
+  }
+
+  .link {
+    color: #4c3cff;
+    font-size: 14px;
+  }
+}

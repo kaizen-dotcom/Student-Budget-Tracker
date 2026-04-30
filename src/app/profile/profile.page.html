@@ -1,0 +1,109 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-icon slot="start" name="arrow-back-outline" (click)="goBack()"></ion-icon>
+    <ion-title>Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleEditMode()">
+        <ion-icon [name]="isEditMode ? 'close-outline' : 'create-outline'"></ion-icon>
+        {{ isEditMode ? 'Cancel' : 'Edit' }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- todo: naay mga tarungon sa icon and placeholders -->
+
+<ion-content [fullscreen]="true">
+  <div class="profile-container">
+    
+    <!-- Profile Image Section -->
+    <div class="profile-image-section">
+      <div class="avatar-wrapper" (click)="isEditMode && triggerImageUpload()">
+        <img [src]="profileImage" alt="Profile Picture" class="profile-avatar">
+        @if (isEditMode) {
+          <div class="edit-overlay">
+            <ion-icon name="camera-outline"></ion-icon>
+          </div>
+        }
+      </div>
+      <input 
+        type="file" 
+        #fileInput 
+        accept="image/*"
+        style="display: none"
+        (change)="onImageSelected($event)"
+      >
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <h1>Welcome, {{ displayName }}</h1>
+      <p class="member-badge">BudgetTracker Member</p>
+    </div>
+
+    <!-- Edit Form -->
+    @if (isEditMode) {
+      <div class="edit-form">
+        <ion-item>
+          <ion-label position="stacked">Name</ion-label>
+          <ion-input 
+            [(ngModel)]="editName" 
+            placeholder="Enter your name"
+            type="text"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input 
+            [(ngModel)]="email" 
+            placeholder="Email address"
+            type="email"
+            readonly
+          ></ion-input>
+        </ion-item>
+
+        <div class="form-actions">
+          <ion-button expand="block" (click)="saveProfile()" [disabled]="!editName.trim()">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            Save Changes
+          </ion-button>
+        </div>
+      </div>
+    } @else {
+      <!-- Profile Info -->
+      <div class="profile-info">
+        <ion-item>
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-label>
+            <h2>Email</h2>
+            <p>@User.com</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-label>
+            <h2>Username</h2>
+            <p></p>
+          </ion-label>
+        </ion-item>
+      </div>
+    }
+
+    <!-- Account Activity Section -->
+    <div class="account-activity">
+      <h2>Account Activity</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">{{ transactions }}</div>
+          <div class="stat-label">Transactions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ daysActive }}</div>
+          <div class="stat-label">Days Active</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

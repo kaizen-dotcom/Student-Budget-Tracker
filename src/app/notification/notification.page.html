@@ -1,0 +1,55 @@
+<!-- notification-page.component.html -->
+<ion-content class="ion-padding">
+  <div class="notifications-container">
+     <ion-icon slot="start" name="arrow-back" (click)="goBack()"></ion-icon>
+    <h1 class="page-title">Notifications</h1>
+    
+    <!-- Budget Alert -->
+    <div class="notification-item">
+      <div class="notification-icon-container alert-bg">
+        <ion-icon name="alert-circle-outline" class="notification-icon alert-icon"></ion-icon>
+      </div>
+      <div class="notification-details">
+        <h2 class="notification-title">Budget Alert</h2>
+        <p class="notification-message">You've spent 80% of your monthly budget for groceries.</p>
+        <span class="notification-time">2 hours ago</span>
+      </div>
+    </div>
+
+    <!-- Savings Goal Reached -->
+    <div class="notification-item">
+      <div class="notification-icon-container success-bg">
+        <ion-icon name="trophy-outline" class="notification-icon success-icon"></ion-icon>
+      </div>
+      <div class="notification-details">
+        <h2 class="notification-title">Savings Goal Reached</h2>
+        <p class="notification-message">Congratulations! You've reached your savings goal for this month.</p>
+        <span class="notification-time">1 day ago</span>
+      </div>
+    </div>
+
+    <!-- New Feature Available -->
+    <div class="notification-item">
+      <div class="notification-icon-container feature-bg">
+        <ion-icon name="sparkles-outline" class="notification-icon feature-icon"></ion-icon>
+      </div>
+      <div class="notification-details">
+        <h2 class="notification-title">New Feature Available</h2>
+        <p class="notification-message">Check out our new expense categorization feature to better track your spending.</p>
+        <span class="notification-time">3 days ago</span>
+      </div>
+    </div>
+
+    <!-- Weekly Summary Ready -->
+    <div class="notification-item">
+      <div class="notification-icon-container summary-bg">
+        <ion-icon name="document-text-outline" class="notification-icon summary-icon"></ion-icon>
+      </div>
+      <div class="notification-details">
+        <h2 class="notification-title">Weekly Summary Ready</h2>
+        <p class="notification-message">Your weekly spending summary is ready to view.</p>
+        <span class="notification-time">1 week ago</span>
+      </div>
+    </div>
+  </div>
+</ion-content>

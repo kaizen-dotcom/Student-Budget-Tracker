@@ -1,0 +1,134 @@
+.about-content {
+  --background: linear-gradient(to bottom right, #faf5ff, #ffffff, #eef2ff);
+  color: #111827; /* 🔥 default text color (important) */
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid #e9d5ff;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+
+  
+}
+/*para sa Logo ni dari*/
+.logo-box {
+
+  .logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+}
+
+.title {
+  font-weight: 600;
+  background: linear-gradient(to right, #7c3aed, #4f46e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sections */
+.section {
+  padding: 16px;
+}
+
+/* 🔥 FORCE HEADINGS VISIBLE */
+h1, h2, h3 {
+  color: #111827;
+}
+
+/* Hero */
+.hero h1 {
+  font-size: 28px;
+  background: linear-gradient(to right, #7c3aed, #4f46e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: #374151;
+  margin-top: 8px;
+}
+
+/* Mission */
+.mission {
+  background: linear-gradient(to bottom right, #8b5cf6, #4f46e5);
+  color: white;
+  margin: 0 16px;
+  border-radius: 16px;
+}
+
+/* Cards */
+.card {
+  background: white;
+  border: 1px solid #e9d5ff;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+/* 🔥 FIX TEXT INSIDE CARD */
+.card h3 {
+  color: #111827;
+}
+
+.card p {
+  color: #4b5563;
+}
+
+.icon {
+  font-size: 20px;
+}
+
+/* Team */
+.team {
+  background: white;
+  border: 1px solid #e9d5ff;
+  border-radius: 16px;
+  margin: 0 16px;
+}
+
+.team h2 {
+  color: #111827;
+}
+
+.team p {
+  color: #4b5563;
+}
+
+/* Badge */
+.badge {
+  margin-top: 10px;
+  display: inline-block;
+  background: linear-gradient(to right, #7c3aed, #4f46e5);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* 🔥 IMPORTANT: scroll fix */
+ion-content::part(scroll) {
+  padding-bottom: 40px;
+}
+
+ion-icon {
+  color: black;
+  font-size: 24px;
+  cursor: pointer;
+}

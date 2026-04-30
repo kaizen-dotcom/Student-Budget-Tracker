@@ -1,20 +1,102 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <!-- Total Balance Card -->
+  <div class="balance-card">
+    <div class="balance-label">Total Balance</div>
+    <div class="balance-amount">₱0.00</div>
+    
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-label">Budget</div>
+        <div class="stat-amount">₱0.00</div>
+      </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+      <div class="stat-item">
+        <div class="stat-label">Expenses</div>
+        <div class="stat-amount">₱0.00</div>
+      </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    </div>
   </div>
+
+  <!-- Expenses by Category -->
+  <div class="section-title" style="color: black;">Expenses by Category</div>
+  
+  <div class="category-list">
+    <div class="category-item">
+      <span class="category-name">🍵 Food</span>
+      <span class="category-amount">₱ 0.00</span>
+    </div>
+
+    <div class="category-item">
+      <span class="category-name">🚗 Commute</span>
+      <span class="category-amount">₱ 0.00</span>
+    </div>
+
+    <div class="category-item">
+      <span class="category-name">🏠 Home</span>
+      <span class="category-amount">₱ 0.00</span>
+    </div>
+
+    <div class="category-item">
+      <span class="category-name">🛍️ Shopping</span>
+      <span class="category-amount">₱ 0.00</span>
+    </div>
+
+    <div class="category-item">
+      <span class="category-name">❤️ Health</span>
+      <span class="category-amount">₱ 0.00</span>
+    </div>
+    
+    <div class="category-item">
+      <span class="category-name">Others</span>
+      <span class="category-amount">₱ 0.00</span>
+    </div>
+  </div>
+
+  <!-- Recent Transactions -->
+  <div class="section-header">
+    <div class="section-title" style="color: black;">Recent Transactions</div>
+    <ion-button fill="clear" (click)="viewall()">View All</ion-button>
+  </div>
+
+  <div class="empty-state">
+    <p>No transactions yet</p>
+  </div>
+
 </ion-content>
+
+<!-- Footer para tabs include ang expense, budget, and settings -->
+<ion-footer>
+  <ion-tab-bar>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'home'"
+      (click)="select('home')">
+      <ion-icon name="home-outline"></ion-icon>
+      <p>Home</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'addexpense'"
+      (click)="select('addexpense')">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <p>Add Expense</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'add-budget'"
+      (click)="select('add-budget')">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <p>Add Budget</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'settings'"
+      (click)="select('settings')">
+      <ion-icon name="settings-outline"></ion-icon>
+      <p>Settings</p>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-footer>

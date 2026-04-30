@@ -1,0 +1,90 @@
+<ion-content>
+
+  <!-- Header -->
+  <div class="header">
+    <ion-icon name="add-outline"></ion-icon>
+    <span>Add New Expense</span>
+  </div>
+
+  <div class="container">
+    <!-- Title -->
+    <div class="input-group">
+      <label>Expense Title</label>
+      <ion-input [(ngModel)]="title" placeholder="e.g., Grocery shopping"></ion-input>
+    </div>
+
+    
+    <!-- Amount -->
+    <div class="input-group">
+      <label>Amount (₱)</label>
+      <ion-input type="number" [(ngModel)]="amount" placeholder="0.00"></ion-input>
+    </div>
+
+    <!-- Category -->
+    <div class="category-section">
+      <label>Category</label>
+
+      <div class="grid">
+        <div
+          *ngFor="let cat of categories"
+          (click)="setCategory(cat.name)"
+          class="card"
+          [class.active]="category === cat.name"
+        >
+          <div class="icon" [ngClass]="cat.color">
+            <ion-icon [name]="cat.icon"></ion-icon>
+          </div>
+          <span>{{ cat.name }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Date -->
+    <div class="input-group">
+      <label>Date</label>
+      <ion-input type="date" [(ngModel)]="date"></ion-input>
+    </div>
+
+    <!-- Button -->
+    <button class="add-btn">
+      <ion-icon name="add-outline"></ion-icon>
+      Add Expense
+    </button>
+
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-tab-bar>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'home'"
+      (click)="select('home')">
+      <ion-icon name="home-outline"></ion-icon>
+      <p>Home</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'addexpense'"
+      (click)="select('addexpense')">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <p>Add Expense</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'add-budget'"
+      (click)="select('add-budget')">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <p>Add Budget</p>
+    </ion-tab-button>
+
+    <ion-tab-button
+      [class.tab-selected]="selected === 'settings'"
+      (click)="select('settings')">
+      <ion-icon name="settings-outline"></ion-icon>
+      <p>Settings</p>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-footer>

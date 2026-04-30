@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="back">
+      <ion-icon name="arrow-back-outline" (click)="goBack()"></ion-icon>
+      <span>Back to Dashboard</span>
+    </div>
+
+    <h1>Transaction History</h1>
+
+    <!-- FILTER BUTTONS -->
+    <div class="filters">
+  <button 
+    [ngClass]="{ active: selectedFilter === 'all' }"
+    (click)="setFilter('all')">
+    All
+  </button>
+
+  <button 
+    [ngClass]="{ active: selectedFilter === 'expenses' }"
+    (click)="setFilter('expenses')">
+    Expenses
+  </button>
+
+  <button 
+    [ngClass]="{ active: selectedFilter === 'budget' }"
+    (click)="setFilter('budget')">
+    Budget
+  </button>
+</div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-container">
+    <div class="card">
+      <ion-icon name="calendar-outline"></ion-icon>
+
+      <p class="title">No transactions found</p>
+      <p class="link" >Add your first transaction</p>
+    </div>
+  </div>
+
+</ion-content>

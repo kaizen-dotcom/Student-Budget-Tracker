@@ -1,0 +1,53 @@
+/* Full screen gradient background */
+.splash-container {
+  --background: linear-gradient(135deg, #2f5bea, #8e2de2);
+}
+
+/* Center everything */
+.center {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  color: white;
+
+  transform: translateY(-40px); /* move slightly up */
+}
+
+/* Logo image */
+.logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+
+  margin-bottom: 20px;
+
+  animation: bounce 1.2s infinite;
+}
+
+/* Title */
+.title {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 14px;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
