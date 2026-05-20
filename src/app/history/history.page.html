@@ -31,14 +31,40 @@
 </div>
   </div>
 
-  <!-- EMPTY STATE -->
-  <div class="empty-container">
-    <div class="card">
-      <ion-icon name="calendar-outline"></ion-icon>
+  <ng-container *ngIf="transactions.length; else emptyState">
+     <ion-button expand="block" color="transparent" (click)="clearHistory()">
+      Clear History
+    </ion-button>
 
-      <p class="title">No transactions found</p>
-      <p class="link" >Add your first transaction</p>
+    <div class="history-list">
+      <div class="history-item" *ngFor="let item of transactions" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ddd; color: black;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <ion-icon [name]="getTransactionIcon(item)" [ngClass]="getTransactionColor(item)" style="font-size: 22px;"></ion-icon>
+          <div style="color: black;">
+            <div class="history-type" style="font-weight: 600; color: black;">{{ item.type | titlecase }}</div>
+            <div class="history-date" style="font-size: 12px; color: black;">{{ item.date }}</div>
+            <div *ngIf="item.type === 'expense'" class="history-category" style="font-size: 12px; color: black;">Category: {{ item.category }}</div>
+          </div>
+        </div>
+        <div class="right" style="text-align: right; color: black;">
+          <span [ngClass]="{ expense: item.type === 'expense', budget: item.type === 'budget' }" style="font-weight: 600; color: black;">
+            {{ item.type === 'expense' ? '-' : '+' }}₱{{ item.amount | number:'1.2-2' }}
+          </span>
+        </div>
+      </div>
     </div>
-  </div>
+
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="empty-container">
+      <div class="card">
+        <ion-icon name="calendar-outline"></ion-icon>
+
+        <p class="title">No transactions found</p>
+        <p class="link" (click)="ToExpense()">Add your first transaction</p>
+      </div>
+    </div>
+  </ng-template>
 
 </ion-content>

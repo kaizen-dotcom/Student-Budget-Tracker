@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule, ToastController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { TransactionService } from '../services/transaction.service';
 
 @Component({
   selector: 'app-addexpense',
@@ -14,7 +15,7 @@ import { Router } from '@angular/router';
 export class AddexpensePage implements OnInit {
 
   title: string = '';
-  amount: string = '';
+  amount: number | null = null;
   category: string = 'Shopping';
   date: string = new Date().toISOString().split('T')[0];
   selected = 'add-expense';
@@ -29,7 +30,11 @@ export class AddexpensePage implements OnInit {
   { name: 'Other', icon: 'ellipsis-horizontal', color: 'gray' },
   ];
 
-  constructor(private router: Router) { }
+  constructor(
+    private router: Router,
+    private transactionService: TransactionService,
+    private toastController: ToastController
+  ) { }
   
 
   ngOnInit() {}
@@ -48,25 +53,46 @@ export class AddexpensePage implements OnInit {
   }
 
   handleSubmit() {
-    if (!this.title || !this.amount) {
-      alert('Please fill in all fields');
+    if (this.amount === null || this.amount <= 0) {
+      alert('Please enter a valid amount.');
       return;
     }
 
-    const expense = {
-      title: this.title,
-      amount: parseFloat(this.amount),
+    const addedExpense = {
+      title: this.title.trim(),
       category: this.category,
+      amount: this.amount,
       date: this.date,
     };
 
-    console.log('Expense:', expense);
+    // Add expense to the shared transaction array
+    this.transactionService.addExpense(
+      addedExpense.title,
+      addedExpense.category,
+      addedExpense.amount,
+      addedExpense.date
+    );
 
-    // reset
+    console.log('Expense added:', addedExpense);
+
+    // Reset the form fields for the next expense
     this.title = '';
-    this.amount = '';
+    this.amount = null;
     this.category = 'Shopping';
     this.date = new Date().toISOString().split('T')[0];
+
+    this.presentToast('Expense saved successfully.');
+    this.router.navigateByUrl('/home');
+  }
+
+  private async presentToast(message: string) {
+    const toast = await this.toastController.create({
+      message,
+      duration: 1600,
+      position: 'bottom',
+      color: 'success',
+    });
+    await toast.present();
   }
 
 }

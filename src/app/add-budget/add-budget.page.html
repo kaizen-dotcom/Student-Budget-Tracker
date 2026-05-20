@@ -9,8 +9,8 @@
   <!-- CARD -->
   <div class="card">
     <div class="budget-display">
-      <p class="label">Current Budget</p>
-      <h1 class="amount">₱0.00</h1>
+      <p class="label">Balance</p>
+      <h1 class="amount">₱{{ transactionService.getRemainingBalance() | number:'1.2-2' }}</h1>
     </div>
 
    <div class="input-group">
@@ -27,7 +27,7 @@
 
 </div>
 
-    <ion-button expand="block" class="save-btn">
+    <ion-button expand="block" class="save-btn" (click)="saveBudget()">
       <ion-icon name="save-outline" slot="start"></ion-icon>
       Save Budget
     </ion-button>
